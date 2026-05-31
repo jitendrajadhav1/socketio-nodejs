@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Socket.io Practice</title>
+  </head>
+  <body>
+    <h1>Socket.io Connected!</h1>
+
+    <!-- <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();  // auto connects to server
+
+        socket.on('connect', () => {
+            console.log('Connected! My ID:', socket.id);
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected!');
+        });
+    </script> -->
+    <!-- CLIENT - index.html -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+
+      socket.on("connect", () => {
+        console.log("Connected:", socket.id);
+
+        // send greet event to server
+        socket.emit("greet", { name: "Jitendra" });
+      });
+
+      // receive greet response
+      socket.on("greetResponse", (data) => {
+        console.log("Server says:", data.message);
+      });
+
+      // receive announcements
+      socket.on("announcement", (data) => {
+        console.log("Announcement:", data.message);
+      });
+    </script>
+  </body>
+</html>
